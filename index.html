@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>re:Invent '26 · Vic's Booth Run</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1a0533; --paper:#faf5ff; --paper2:#ede9fe; --card:#f5f3ff; --line:#c4b5fd;
+    --A:#7c3aed; --A-soft:#ede9fe; --gold:#7e22ce; --gold-soft:#f3e8ff;
+    --muted:#7c6f9e; --done:#a78bfa; --bzone:#ede9fe;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;line-height:1.4;overscroll-behavior:none}
+  .app{max-width:560px;margin:0 auto;min-height:100%;
+    background-color:#faf5ff;
+    background-image:
+      radial-gradient(18px 12px at 20px 22px,rgba(139,92,246,.08) 100%,transparent 100%),
+      radial-gradient(18px 12px at 60px 22px,rgba(139,92,246,.08) 100%,transparent 100%),
+      radial-gradient(11px 14px at 23px 38px,rgba(167,139,250,.05) 100%,transparent 100%),
+      radial-gradient(11px 14px at 57px 38px,rgba(167,139,250,.05) 100%,transparent 100%);
+    background-size:80px 60px;
+  }
+
+  /* ── butterfly / glitter animations ── */
+  @keyframes shimmer{0%{background-position:200% center}100%{background-position:-200% center}}
+  @keyframes hdrshine{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  @keyframes flutter{0%,100%{transform:scale(1) rotate(-3deg)}30%{transform:scale(1.1) rotate(3deg)}70%{transform:scale(.93) rotate(-1deg)}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+
+  .top{position:sticky;top:0;z-index:30;color:#fff;padding:13px 16px 11px;box-shadow:0 2px 14px rgba(100,0,200,.22);
+    background:linear-gradient(120deg,#4c1d95,#7c3aed,#a855f7,#9333ea,#4c1d95);
+    background-size:300% 100%;
+    animation:hdrshine 6s ease infinite;
+  }
+  .row1{display:flex;align-items:center;gap:13px}
+  .titles .t{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:23px;line-height:1}
+  .titles .s{font-family:'IBM Plex Mono',monospace;font-size:11px;opacity:.92;margin-top:3px}
+  .titles .s b{color:var(--gold-soft)}
+  .reset{margin-left:auto;align-self:flex-start;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);border-radius:20px;padding:5px 11px;cursor:pointer}
+  .next{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);border-radius:11px;padding:8px 12px;margin-top:10px;cursor:pointer}
+  .next .lab{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+  .ninfo{flex:1;min-width:0;cursor:pointer}
+  .nmain{display:flex;gap:9px;align-items:baseline;margin-top:1px}
+  .next .bo{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:15px}
+  .next .co{font-weight:700;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .nsub{font-family:'IBM Plex Mono',monospace;font-size:11px;opacity:.9;margin-top:3px}
+  .ndone{flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    min-width:74px;min-height:52px;background:#fff;color:var(--A);border:none;border-radius:12px;cursor:pointer;
+    font-family:'IBM Plex Sans',sans-serif;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+  .ndone:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(0,0,0,.12)}
+  .ndone .chk{font-size:20px;line-height:1}
+  .ndone .t{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em}
+
+  .vswitch{position:sticky;top:0;z-index:20;display:flex;background:var(--paper);border-bottom:1px solid var(--line)}
+  .vswitch button{flex:1;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;letter-spacing:.06em;border:none;background:none;color:var(--muted);padding:13px 6px;cursor:pointer;border-bottom:3px solid transparent}
+  .vswitch button.on{color:var(--ink);border-bottom-color:var(--A)}
+
+  .filters{display:flex;gap:7px;padding:11px 14px 4px}
+  .chip{flex:1;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:30px;padding:8px 6px;cursor:pointer}
+  .chip.on{background:var(--ink);color:#fff}
+  .chip.on.gold{background:var(--gold);border-color:var(--gold)}
+
+  .searchwrap{position:relative;padding:11px 14px 0}
+  .search{width:100%;font-family:'IBM Plex Sans',sans-serif;font-size:15px;padding:11px 40px 11px 38px;border:2px solid var(--ink);border-radius:30px;background:#fff;color:var(--ink);-webkit-appearance:none}
+  .search:focus{outline:none;border-color:var(--A)}
+  .search::-webkit-search-cancel-button{display:none}
+  .searchwrap .mag{position:absolute;left:26px;top:50%;transform:translateY(-30%);color:var(--muted);font-size:15px;pointer-events:none}
+  .clearx{position:absolute;right:24px;top:50%;transform:translateY(-30%);border:none;background:none;color:var(--muted);font-size:20px;cursor:pointer;display:none;line-height:1}
+  .clearx.show{display:block}
+  .result{margin:10px 14px 0;border-radius:12px;padding:11px 14px;font-size:14px;line-height:1.45;display:none}
+  .result.show{display:block}
+  .result.yes{background:var(--A-soft);border:2px solid var(--A)}
+  .result.no{background:#fff;border:2px dashed var(--muted);color:var(--muted)}
+  .result b{font-family:'IBM Plex Mono',monospace}
+  .view{display:none}.view.on{display:block}
+  .sync{margin:10px 14px 0;border:2px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+  .sync summary{cursor:pointer;list-style:none;padding:11px 14px;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;align-items:center}
+  .sync summary::-webkit-details-marker{display:none}
+  .sync summary .pill{font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:10px;background:var(--A);color:#fff;border-radius:20px;padding:2px 8px;margin-left:auto;margin-right:8px}
+  .sync summary::after{content:"＋";color:var(--muted)} .sync[open] summary::after{content:"−"}
+  .sync .body{padding:0 14px 14px;font-size:12.5px;color:var(--muted);line-height:1.5}
+  .sync .body b{color:var(--ink)}
+  .sync .rowb{display:flex;gap:8px;margin-top:9px}
+  .sync input{flex:1;font-family:'IBM Plex Mono',monospace;font-size:13px;padding:9px 11px;border:1.5px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);min-width:0}
+  .sync button{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;border:2px solid var(--ink);background:var(--ink);color:#fff;border-radius:9px;padding:8px 13px;cursor:pointer;white-space:nowrap}
+  .sync button.alt{background:#fff;color:var(--ink)}
+
+  .list{padding:6px 0 40px}
+  .grp{padding:13px 16px 4px;display:flex;align-items:baseline;gap:8px}
+  .grp .ai{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .grp .ar{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--ink);opacity:.45}
+  .grp .gp{margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--muted)}
+  .grp .rule{height:1px;background:var(--line);flex:1;margin-left:4px;align-self:center}
+  .stop{display:flex;align-items:center;gap:13px;padding:12px 16px;margin:0 10px 7px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);cursor:pointer;min-height:54px;transition:transform .06s,background .15s,border-color .15s}
+  .stop:active{transform:scale(.985)}
+  .stop.asset{border-color:var(--gold);
+    background:linear-gradient(90deg,#f3e8ff 0%,#faf5ff 25%,#ede9fe 50%,#f5f3ff 75%,#f3e8ff 100%);
+    background-size:300% auto;
+    animation:shimmer 2.8s linear infinite;
+  }
+  .bo:empty{display:none;min-width:0}
+  .box{width:27px;height:27px;border:2.4px solid var(--ink);border-radius:7px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;background:#fff}
+  .stop.done .box{background:var(--A);border-color:var(--A)}
+  .stop.asset.done .box{background:var(--gold);border-color:var(--gold)}
+  .bo{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:15px;min-width:42px;flex-shrink:0}
+  .meta{flex:1;min-width:0}
+  .co{font-size:16px;font-weight:500;line-height:1.2}
+  .stop.asset .co{font-weight:600}
+  .hh{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);margin-top:2px}
+  .stop.done .co,.stop.done .bo{text-decoration:line-through;color:var(--done)}
+  .stop.done{background:transparent;border-color:transparent;min-height:0;padding:5px 16px;opacity:.5;margin-bottom:2px}
+  .stop.done .box{width:17px;height:17px;font-size:11px;border-width:2px}
+  .stop.done .bo{font-size:12px}
+  .stop.done .co{font-size:12.5px}
+  .stop.done .astar{display:none}
+  .stop.done .hh{display:none}
+  .stop.asset.done{background:transparent;border-color:transparent}
+  .astar{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;color:#fff;background:var(--gold);padding:3px 8px;border-radius:20px;flex-shrink:0;animation:flutter 2s ease-in-out infinite}
+  .stop.done .astar{opacity:.4}
+  .flash{animation:fl 1.1s ease}@keyframes fl{0%,100%{box-shadow:0 0 0 0 rgba(224,96,31,0)}30%{box-shadow:0 0 0 4px rgba(224,96,31,.45)}}
+  .empty-msg{text-align:center;color:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:13px;padding:40px 20px}
+
+  .maphint{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--muted);text-align:center;padding:10px 16px 2px}
+  .mapwrap{padding:4px 10px}
+  svg.floor{width:100%;height:auto;display:block;background:#fff5f9;border:1.5px solid var(--line);border-radius:12px;touch-action:manipulation}
+  .lm{fill:#dfe7e8;stroke:#c9cfcf;stroke-width:.4}
+  .lm-lab{font-family:'IBM Plex Sans',sans-serif;fill:#6f7a7a;font-weight:600;text-anchor:middle}
+  .bzone-rect{fill:var(--bzone);stroke:#c9d8d6;stroke-width:.4;stroke-dasharray:1.5 1.5}
+  .bzone-lab{font-family:'IBM Plex Mono',monospace;fill:#9aaeac;text-anchor:middle}
+  .routeline{fill:none;stroke:var(--A);stroke-width:.5;stroke-dasharray:1.4 1.4;opacity:.4}
+  .dot{cursor:pointer}
+  .dot.hidden{display:none}
+  .dot circle.hit{fill:transparent}
+  .dot circle.dt{stroke-width:.4}
+  .dot.next circle.ring{fill:none;stroke:var(--A);stroke-width:1;opacity:.95;animation:pulse 1.3s ease-out infinite}
+  .dot circle.dt{stroke-width:.4}
+  @keyframes pulse{0%{r:3.5;opacity:.95}100%{r:9;opacity:0}}
+  #allclear{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;fill:var(--A);text-anchor:middle;opacity:0}
+  #allclear.show{opacity:1}
+  .legend{display:flex;flex-wrap:wrap;gap:11px 16px;justify-content:center;padding:12px 16px 6px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .lg{width:14px;height:14px;border-radius:50%;display:inline-block}
+  .lg.todo{background:#fff;border:2px solid var(--ink)}
+  .lg.asg{background:#fff;border:2.4px solid var(--gold)}
+  .legnote{text-align:center;font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);padding:0 16px 30px}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:13px;padding:9px 16px;border-radius:24px;opacity:0;transition:.2s;pointer-events:none;z-index:50;max-width:90%}
+  .toast.show{opacity:1}
+  .foot{text-align:center;font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);padding:8px 20px 24px;line-height:1.7}
+  /* ══════════════════════════════════════════════
+     COMPUTER TECHNERD · LIGHT MODE · GITHUB VIBES
+     ══════════════════════════════════════════════ */
+
+  @keyframes green-pulse{0%,100%{box-shadow:0 0 4px rgba(255,153,0,.4)}50%{box-shadow:0 0 10px rgba(255,153,0,.7)}}
+  @keyframes hdr-shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  @keyframes card-shimmer{0%{background-position:200% center}100%{background-position:-200% center}}
+
+  :root{
+    --ink:#16191f;
+    --paper:#f2f3f3;
+    --paper2:#e3e6e6;
+    --card:#ffffff;
+    --line:#d5dbdb;
+    --A:#ec7211;
+    --A-soft:#fff3e0;
+    --gold:#ff9900;
+    --gold-soft:#fff4e0;
+    --muted:#5f6b7a;
+    --done:#d5dbdb;
+    --bzone:#e3e6e6;
+  }
+  html,body{background:#f2f3f3}
+  .app{
+    background-color:#f2f3f3;
+    background-image:radial-gradient(circle,rgba(236,114,17,.07) 1px,transparent 1px);
+    background-size:24px 24px;
+  }
+  .top{
+    background:#232f3e!important;
+    border-bottom:3px solid #ff9900!important;
+    box-shadow:0 1px 8px rgba(0,0,0,.15)!important;
+    animation:none!important;
+  }
+  .next{background:#ffffff!important;border-bottom:1px solid #d5dbdb!important;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .ninfo .co{color:#16191f;font-family:'IBM Plex Mono',monospace}
+  .ninfo .sub{color:#5f6b7a;font-family:'IBM Plex Mono',monospace}
+  .next .bo{color:#ec7211!important}
+  .list-wrap{background:#f2f3f3}
+  .grp{background:#f2f3f3;border-top:1px solid #d5dbdb}
+  .grp .ai{color:#ec7211!important;letter-spacing:.14em;font-family:'IBM Plex Mono',monospace}
+  .grp .rule{background:#d5dbdb}
+  .grp .gp{color:#5f6b7a}
+  .stop{background:#ffffff!important;border-color:#d5dbdb!important;color:#16191f}
+  .stop:active{background:#f2f3f3!important}
+  .stop .co{color:#16191f;font-family:'IBM Plex Mono',monospace;font-size:13px}
+  .stop .bo{color:#879596!important;font-size:12px}
+  .stop.done{background:#f2f3f3!important;border-color:#e3e6e6!important;opacity:.5}
+  .stop.done .co{color:#879596}
+  .stop.asset{
+    background:linear-gradient(90deg,#fff4e0 0%,#ffffff 25%,#fff9ee 50%,#ffffff 75%,#fff4e0 100%)!important;
+    background-size:300% auto!important;
+    animation:card-shimmer 3s linear infinite!important;
+    border-color:#ff9900!important;
+    box-shadow:0 0 0 1px rgba(255,153,0,.15)!important;
+  }
+  .stop.asset .co{color:#16191f;font-weight:600}
+  .stop.asset.done{background:#f2f3f3!important;border-color:#d5dbdb!important;box-shadow:none!important}
+  .box{background:#ffffff!important;border-color:#d5dbdb!important}
+  .stop.done .box{background:#e3e6e6!important;border-color:#e3e6e6!important}
+  .stop.asset.done .box{background:#ffd699!important;border-color:#ffd699!important}
+  .stop.done .box{color:#879596}
+  .astar{
+    background:linear-gradient(135deg,#e68a00,#ff9900)!important;
+    color:#fff!important;
+    font-family:'IBM Plex Mono',monospace!important;
+    font-weight:600!important;
+    box-shadow:0 0 6px rgba(255,153,0,.4)!important;
+    animation:green-pulse 2s ease-in-out infinite!important;
+    letter-spacing:.03em
+  }
+  .srch{background:#ffffff;border-bottom:1px solid #d5dbdb}
+  #search{background:#f2f3f3!important;border-color:#d5dbdb!important;color:#16191f!important;font-family:'IBM Plex Mono',monospace!important}
+  #search::placeholder{color:#879596!important}
+  #search:focus{border-color:#ec7211!important;box-shadow:0 0 0 3px rgba(236,114,17,.12)!important;background:#fff!important}
+  .result.yes{background:#fff3e0;border-color:#ec7211;color:#8a4300}
+  .result.no{background:#fff8c5;border-color:#9a6700;color:#7d4e00}
+  .chip{background:#ffffff!important;border-color:#d5dbdb!important;color:#5f6b7a!important;font-family:'IBM Plex Mono',monospace!important}
+  .chip.on{background:#fff3e0!important;border-color:#ec7211!important;color:#8a4300!important;box-shadow:none!important}
+  .chip.on.gold{background:#fff4e0!important;border-color:#ff9900!important;color:#e68a00!important;box-shadow:none!important}
+  .tabs{background:#ffffff;border-bottom:1px solid #d5dbdb}
+  .tab{background:#ffffff!important;border-color:#d5dbdb!important;color:#5f6b7a!important;font-family:'IBM Plex Mono',monospace!important}
+  .tab.on{background:#f2f3f3!important;border-color:#ec7211!important;color:#ec7211!important}
+  .sync{background:#ffffff!important;border-color:#d5dbdb!important}
+  .sync summary{color:#5f6b7a;font-family:'IBM Plex Mono',monospace}
+  .sync input{background:#f2f3f3!important;border-color:#d5dbdb!important;color:#16191f!important;font-family:'IBM Plex Mono',monospace!important}
+  .sync button{background:#ec7211!important;border-color:#ec7211!important;color:#fff!important}
+  .sync button.alt{background:#ffffff!important;border-color:#d5dbdb!important;color:#ec7211!important}
+  .sync .body{color:#5f6b7a;font-family:'IBM Plex Mono',monospace}
+  .sync .body b{color:#16191f}
+  .toast{background:rgba(36,41,47,.96);border:1px solid #37475a;color:#e6edf3;box-shadow:0 4px 12px rgba(0,0,0,.2);font-family:'IBM Plex Mono',monospace}
+  .foot{background:#f2f3f3;border-top:1px solid #d5dbdb;color:#879596;font-family:'IBM Plex Mono',monospace}
+    .flag{font-size:17px;margin-left:5px;vertical-align:-1px}
+
+  .mapbar{display:flex;align-items:center;gap:8px;padding:10px 14px 4px;flex-wrap:wrap}
+  .mapbar button{width:38px;height:34px;border-radius:9px;border:1.5px solid #d5dbdb;background:#fff;font-size:20px;font-weight:700;color:#16191f}
+  .mapbar #zf{width:auto;padding:0 12px;font-size:13px}
+  .mapbar #zl{font-family:'IBM Plex Mono',monospace;font-size:13px;min-width:34px;text-align:center}
+  .mapkey{font-size:11px;color:#5f6b7a;margin-left:auto;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+  .mapkey .k{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:6px;border:1px solid #9aa6b2;background:#fff}
+  .mapkey .k.card{background:#ffe3b8;border-color:#ec7211}.mapkey .k.crm{background:#d13212;border-radius:50%;border-color:#fff}.mapkey .k.spl{background:#0972d3;border-radius:50%;border-color:#fff}
+  .mapinfo{margin:6px 14px 8px;padding:8px 12px;border-radius:10px;background:#fff;border:1.5px solid #d5dbdb;display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px}
+  .mapinfo .bo{font-family:'IBM Plex Mono',monospace;font-weight:700;color:#ec7211;min-width:42px}
+  .mapinfo .mi-co{flex:1;font-weight:600;color:#16191f}.mapinfo .mi-hint{color:#5f6b7a;font-size:13px}
+  .mapinfo .midone{border:0;border-radius:9px;background:#ec7211;color:#fff;font-weight:700;padding:8px 14px;font-size:14px}
+  .mapscroll{margin:0 14px;overflow:auto;height:58vh;border:1.5px solid #d5dbdb;border-radius:12px;background:#eef0f1;-webkit-overflow-scrolling:touch}
+  .mapscroll svg.floor{max-width:none;border:0;border-radius:0;background:#f7f8f8;touch-action:pan-x pan-y}
+  .bz rect{fill:#fff;stroke:#9aa6b2;stroke-width:.7;cursor:pointer}
+  .bz.room rect{fill:#dff0ec;stroke:#7fb5aa}
+  .bz .rt{fill:#3d6f66;font-weight:700;pointer-events:none;text-anchor:start;font-family:'IBM Plex Mono',monospace}
+  .mapinfo small{font-weight:500;color:#5f6b7a}
+  .bz.card rect{fill:#ffe3b8;stroke:#ec7211;stroke-width:1.2}
+  .bz.done rect{fill:#e3e6e6;stroke:#c6cccc}.bz.done text{opacity:.3}
+  .bz.sel rect{stroke:#0972d3;stroke-width:2.4;fill:#d9ecff}
+  .bz text{pointer-events:none;fill:#16191f;text-anchor:middle;font-family:'IBM Plex Sans',sans-serif}
+  .mk{stroke:#fff;stroke-width:.6;pointer-events:none}.mk.crm{fill:#d13212}.mk.spl{fill:#0972d3}
+  .zone rect{fill:#e6e9ec;stroke:#cdd3d9}.zone text{fill:#6b7785;text-anchor:middle;font-family:'IBM Plex Sans',sans-serif;font-weight:600;pointer-events:none}
+  .zone.dark rect{fill:#8a949e;stroke:#6f7a85}.zone.dark text{fill:#fff}
+  .loc{font-size:17px;padding:4px 2px 4px 8px;margin-left:4px;flex-shrink:0;line-height:1}
+  /* ── end technerd light ── */
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="top">
+    <div class="row1">
+      <svg width="52" height="52" viewBox="0 0 54 54">
+        <circle cx="27" cy="27" r="22" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="6"/>
+        <circle id="ringfill" cx="27" cy="27" r="22" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="138.2" transform="rotate(-90 27 27)"/>
+        <text id="ringpct" x="27" y="31" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#fff">0%</text>
+      </svg>
+      <div class="titles">
+        <div class="t">☁️ re:Invent '26</div>
+        <div class="s"><span id="vcount">0 / —</span> visited · <b><span id="acount">0 / —</span> ★ cards</b></div>
+      </div>
+      <button class="reset" id="reset">reset</button>
+    </div>
+    <div class="next" id="next">
+      <div class="ninfo" id="ninfo">
+        <div class="lab">Up next</div>
+        <div class="nmain"><span class="bo" id="nbo"></span><span class="co" id="nco"></span></div>
+        <div class="nsub" id="nsub"></div>
+      </div>
+      <button class="ndone" id="ndone"><span class="chk">✓</span><span class="t">Done</span></button>
+    </div>
+  </div>
+
+  <div class="vswitch">
+    <button data-view="list" class="on">≡ List</button>
+    <button data-view="map">⊚ Map</button>
+  </div>
+
+  <div class="view list-view on">
+    <div class="searchwrap">
+      <span class="mag">⌕</span>
+      <input id="search" class="search" type="search" inputmode="search" autocomplete="off" autocapitalize="off" placeholder="Search company or booth #…">
+      <button id="clearx" class="clearx" aria-label="clear">×</button>
+    </div>
+    <div class="result" id="result"></div>
+    <details class="sync" id="sync">
+      <summary>⤓ Save / restore progress <span class="pill">backup</span></summary>
+      <div class="body">
+        In-app auto-save can be wiped when you fully close the app. To be safe: tap <b>Copy</b> before closing, keep the code in Notes, then <b>Restore</b> when you reopen.
+        <div class="rowb"><input id="codeout" readonly aria-label="your progress code"><button id="copycode">Copy</button></div>
+        <div class="rowb"><input id="codein" placeholder="paste a saved code…" autocapitalize="off" autocomplete="off"><button id="restorecode" class="alt">Restore</button></div>
+      </div>
+    </details>
+    <div class="filters">
+      <button class="chip on" data-f="all">All</button>
+      <button class="chip" data-f="todo">To-do</button>
+      <button class="chip gold" data-f="asset">★ Assets</button>
+    </div>
+    <div class="list" id="list"></div>
+    <div class="foot">★ = have cards to hand out · 🚩 = customer or in pipeline · 🐬 = Splash account · 🤷 = under 100 employees · tap a stop to check it off · progress saves automatically</div>
+  </div>
+
+  <div class="view map-view">
+    <div class="mapbar">
+      <button id="zm" aria-label="zoom out">−</button><span id="zl">3×</span><button id="zp" aria-label="zoom in">+</button><button id="zf">Fit</button>
+      <span class="mapkey"><i class="k card"></i>card <i class="k crm"></i>customer/pipeline <i class="k spl"></i>Splash 🐬</span>
+    </div>
+    <div class="mapinfo" id="mapinfo"></div>
+    <div class="mapscroll" id="mapscroll"><svg class="floor" id="floor" viewBox="-90 0 1300 942" preserveAspectRatio="xMidYMid meet"></svg></div>
+    <div class="legnote">Approximate — read from the show's floor plan. Zoom in with + and drag to move. Tap a booth to select it, then Done. 📍 in the list jumps straight here.</div>
+  </div>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY='boothrun_reinvent_2026_v1';
+/* ===== DREAMFORCE '26 · Moscone Center · All exhibitors from Vic's planning sheet ===== */
+/* ★ = Card? field is "Yes" or "Have one" in the source CSV */
+/* No map — use Dreamforce app for floor navigation */
+/* Grouped by Dreamforce sponsor tier */
+const RAW=[
+  {co:"MongoDB",b:1001,displayB:"645",x:402.6,y:548,w:60,h:60,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"Splunk",b:1002,displayB:"1245",x:695.4,y:547,w:60,h:60,asset:1,rooms:[["A13",14,691]],group:1000,groupLabel:"★ Cards"},
+  {co:"Databricks",b:1003,displayB:"845",x:505,y:540,w:45,h:45,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"Elastic",b:1004,displayB:"1721",x:918,y:718,w:45,h:45,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"Glean",b:1005,displayB:"1580",x:820,y:217,w:45,h:45,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"LaunchDarkly",b:1006,displayB:"1645",x:845,y:540,w:45,h:45,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"Redis",b:1007,displayB:"1380",x:751,y:217,w:45,h:45,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"Rubrik",b:1008,displayB:"880",x:449,y:217,w:45,h:45,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"Zscaler",b:1009,displayB:"1210",x:681,y:812,w:45,h:45,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"Cribl",b:1010,displayB:"1974",x:1008,y:290,w:30,h:30,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"HashiCorp, an IBM Company",b:1011,displayB:"",asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"New Relic",b:1012,displayB:"533",x:316,y:642,w:30,h:30,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"Veeam Software",b:1013,displayB:"2074",x:1062,y:290,w:30,h:30,asset:1,rooms:[["A15",14,639]],group:1000,groupLabel:"★ Cards"},
+  {co:"1Password",b:1014,displayB:"1411",x:748,y:805,w:15,h:30,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"BeyondTrust",b:1015,displayB:"1484",x:765,y:154,w:15,h:30,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"Fivetran + dbt Labs",b:1016,displayB:"1287",x:656,y:138,w:15,h:30,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"Grafana Labs",b:1017,displayB:"1312",x:731,y:805,w:15,h:30,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"Illumio",b:1018,displayB:"1961",x:963,y:383,w:15,h:30,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"incident.io",b:1019,displayB:"360",x:195,y:396.7,w:15,h:30,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"JetBrains",b:1020,displayB:"2061",x:1015,y:383,w:15,h:30,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"Matterport",b:1021,displayB:"1772",x:892.5,y:305,w:15,h:30,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"Neo4j",b:1022,displayB:"732",x:410.5,y:651,w:30,h:15,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"NetApp",b:1023,displayB:"2145",x:1108,y:523,w:15,h:30,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"Notion Labs, Inc.",b:1024,displayB:"884",x:431.5,y:155,w:15,h:30,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"Nutanix",b:1025,displayB:"1868",x:947.5,y:336,w:15,h:30,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"SentinelOne",b:1026,displayB:"687",x:329,y:138,w:15,h:30,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"TiDB powered by PingCAP",b:1027,displayB:"1630",x:880.7,y:673,w:30,h:15,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"Twilio",b:1028,displayB:"1962",x:1000,y:383,w:15,h:30,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"Vanta",b:1029,displayB:"786",x:416.5,y:155,w:15,h:30,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"Workato",b:1030,displayB:"1386",x:750,y:154,w:15,h:30,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"Zendesk",b:1031,displayB:"2082",x:1019,y:209,w:15,h:30,asset:1,splash:1,group:1000,groupLabel:"★ Cards"},
+  {co:"Arctic Wolf",b:1032,displayB:"1683",x:890,y:200,w:15,h:15,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"CloudZero Inc.",b:1033,displayB:"354",x:195,y:450,w:15,h:15,asset:1,rooms:[["A26",-56,362]],group:1000,groupLabel:"★ Cards"},
+  {co:"Flexera",b:1034,displayB:"160",x:103,y:395,w:15,h:15,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"Freshworks",b:1035,displayB:"1097",x:601,y:42,w:15,h:15,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"Infoblox",b:1036,displayB:"798",x:440,y:44,w:15,h:15,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"O'Reilly",b:1037,displayB:"356",x:195,y:435,w:15,h:15,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"SailPoint",b:1038,displayB:"1197",x:632.6,y:42,w:15,h:15,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"Saviynt",b:1039,displayB:"2152",x:1108,y:484,w:15,h:15,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"SingleStore",b:1040,displayB:"685",x:329,y:161,w:15,h:15,asset:1,crm:1,host:"In pipeline",group:1000,groupLabel:"★ Cards"},
+  {co:"Xurrent",b:1041,displayB:"2162",x:1109,y:390,w:15,h:15,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"Zenity",b:1042,displayB:"895",x:470,y:44,w:15,h:15,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"Abnormal AI",b:1043,displayB:"435",x:253,y:591,w:7.5,h:7.5,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"Braze",b:1044,displayB:"235",x:156,y:590,w:7.5,h:7.5,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"Canonical",b:1045,displayB:"",asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"Drata",b:1046,displayB:"",x:371,y:771.8,w:7.5,h:7.5,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"KnowBe4",b:1047,displayB:"",x:371,y:800,w:7.5,h:7.5,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"Starburst",b:1048,displayB:"",asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"ZABBIX",b:1049,displayB:"1532",x:794,y:630.5,w:7.5,h:7.5,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"Zilliz",b:1050,displayB:"",x:461.7,y:559.6,w:7.5,h:7.5,asset:1,group:1000,groupLabel:"★ Cards"},
+  {co:"Accenture",b:2001,displayB:"",group:2000,groupLabel:"Everyone else"},
+  {co:"Anthropic",b:2002,displayB:"822",x:497,y:713,w:60,h:60,rooms:[["A1",267,854],["A2",241,854],["A3",215,854]],group:2000,groupLabel:"Everyone else"},
+  {co:"Capgemini",b:2003,displayB:"1045",x:597,y:540,w:45,h:45,group:2000,groupLabel:"Everyone else"},
+  {co:"Datadog",b:2004,displayB:"834",x:489.5,y:618,w:75,h:75,crm:1,host:"Customer",group:2000,groupLabel:"Everyone else"},
+  {co:"Deloitte",b:2005,displayB:"",group:2000,groupLabel:"Everyone else"},
+  {co:"IBM",b:2006,displayB:"1022",x:605,y:708,w:75,h:60,crm:1,host:"Customer",group:2000,groupLabel:"Everyone else"},
+  {co:"NVIDIA",b:2007,displayB:"812",x:497,y:800,w:60,h:60,crm:1,host:"In pipeline",group:2000,groupLabel:"Everyone else"},
+  {co:"OpenAI",b:2008,displayB:"1012",x:596,y:803,w:60,h:60,group:2000,groupLabel:"Everyone else"},
+  {co:"PwC",b:2009,displayB:"1036",x:605,y:608,w:60,h:60,group:2000,groupLabel:"Everyone else"},
+  {co:"AMD",b:2010,displayB:"1445",x:776,y:540,w:45,h:45,rooms:[["A6",137,854],["A7",111,854]],group:2000,groupLabel:"Everyone else"},
+  {co:"Atlassian",b:2011,displayB:"480",x:247,y:217,w:45,h:45,crm:1,host:"In pipeline",group:2000,groupLabel:"Everyone else"},
+  {co:"Baseten",b:2012,displayB:"1745",x:915,y:540,w:45,h:45,group:2000,groupLabel:"Everyone else"},
+  {co:"Boomi",b:2013,displayB:"680",x:385,y:217,w:45,h:45,crm:1,host:"In pipeline",rooms:[["A18",-56,784.6]],group:2000,groupLabel:"Everyone else"},
+  {co:"Capital One",b:2014,displayB:"1002",x:604.6,y:884,w:45,h:45,group:2000,groupLabel:"Everyone else"},
+  {co:"Cloudera",b:2015,displayB:"1822",x:986,y:718,w:45,h:45,splash:1,rooms:[["A11",14,743]],group:2000,groupLabel:"Everyone else"},
+  {co:"Cognizant",b:2016,displayB:"580",x:317,y:217,w:45,h:45,group:2000,groupLabel:"Everyone else"},
+  {co:"Coralogix",b:2017,displayB:"2045",x:1054,y:540,w:45,h:45,crm:1,host:"Customer",group:2000,groupLabel:"Everyone else"},
+  {co:"CrowdStrike",b:2018,displayB:"712",x:418,y:791.7,w:45,h:45,group:2000,groupLabel:"Everyone else"},
+  {co:"Dynatrace",b:2019,displayB:"512",x:324,y:792,w:45,h:45,crm:1,host:"In pipeline",rooms:[["A8",14,821]],group:2000,groupLabel:"Everyone else"},
+  {co:"Intel Corporation",b:2020,displayB:"1222",x:706,y:718,w:45,h:45,rooms:[["A19",-56,759]],group:2000,groupLabel:"Everyone else"},
+  {co:"Kyndryl",b:2021,displayB:"245",x:144.3,y:540,w:45,h:45,rooms:[["A24",-56,414]],group:2000,groupLabel:"Everyone else"},
+  {co:"Oracle",b:2022,displayB:"2021",x:1054,y:718,w:45,h:45,group:2000,groupLabel:"Everyone else"},
+  {co:"PagerDuty",b:2023,displayB:"1280",x:681,y:217,w:45,h:45,rooms:[["A10",14,769]],group:2000,groupLabel:"Everyone else"},
+  {co:"ResolveAI",b:2024,displayB:"1845",x:985,y:540,w:45,h:45,rooms:[["A17",-56,810.6]],group:2000,groupLabel:"Everyone else"},
+  {co:"Salesforce",b:2025,displayB:"720",x:418,y:721,w:45,h:60,rooms:[["A20",-56,691]],group:2000,groupLabel:"Everyone else"},
+  {co:"SAP",b:2026,displayB:"1421",x:782,y:718,w:45,h:45,group:2000,groupLabel:"Everyone else"},
+  {co:"ServiceNow",b:2027,displayB:"1230",x:706.6,y:654,w:45,h:45,group:2000,groupLabel:"Everyone else"},
+  {co:"Snowflake",b:2028,displayB:"802",x:489,y:874.7,w:45,h:45,crm:1,host:"In pipeline",group:2000,groupLabel:"Everyone else"},
+  {co:"SpaceXAI",b:2029,displayB:"1202",x:681,y:883,w:45,h:45,rooms:[["A12",14,717],["A30",-56,254],["A31",-56,228]],group:2000,groupLabel:"Everyone else"},
+  {co:"Traversal",b:2030,displayB:"1180",x:609,y:217,w:45,h:45,crm:1,host:"In pipeline",rooms:[["A9",14,795]],group:2000,groupLabel:"Everyone else"},
+  {co:"TrendAI™",b:2031,displayB:"445",x:253,y:540,w:45,h:45,group:2000,groupLabel:"Everyone else"},
+  {co:"Vercel",b:2032,displayB:"1622",x:854,y:718,w:45,h:45,crm:1,host:"Customer",rooms:[["A14",14,665]],group:2000,groupLabel:"Everyone else"},
+  {co:"Arize AI",b:2033,displayB:"545",x:316,y:532,w:30,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Check Point Software",b:2034,displayB:"1760",x:899.5,y:393,w:30,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"ClickHouse",b:2035,displayB:"706",x:410,y:846.7,w:30,h:30,crm:1,host:"In pipeline",group:2000,groupLabel:"Everyone else"},
+  {co:"Cockroach Labs",b:2036,displayB:"1530",x:835,y:665,w:30,h:30,splash:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Coder",b:2037,displayB:"1756",x:899,y:443,w:30,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"CodeRabbit",b:2038,displayB:"528",x:316,y:688,w:30,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Cognition",b:2039,displayB:"1668",x:845,y:336,w:30,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Cohesity",b:2040,displayB:"1874",x:955,y:290,w:30,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Commvault",b:2041,displayB:"1952",x:1007,y:470,w:30,h:30,rooms:[["A21",-56,665]],group:2000,groupLabel:"Everyone else"},
+  {co:"CONCIERTO by TRIANZ",b:2042,displayB:"1085",x:558,y:155,w:30,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Confluent, an IBM Company",b:2043,displayB:"A5",x:163,y:854,w:26,h:26,roomOnly:1,crm:1,host:"Customer",group:2000,groupLabel:"Everyone else"},
+  {co:"Dash0",b:2044,displayB:"250",x:149,y:464,w:30,h:30,crm:1,host:"In pipeline",group:2000,groupLabel:"Everyone else"},
+  {co:"Decart",b:2045,displayB:"",group:2000,groupLabel:"Everyone else"},
+  {co:"Deepgram",b:2046,displayB:"1652",x:845,y:470,w:30,h:30,crm:1,host:"Customer",group:2000,groupLabel:"Everyone else"},
+  {co:"DoiT",b:2047,displayB:"1662",x:845,y:383,w:30,h:30,crm:1,host:"Customer",group:2000,groupLabel:"Everyone else"},
+  {co:"Edelbyte",b:2048,displayB:"458",x:256,y:418,w:30,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"ElevenLabs",b:2049,displayB:"2030",x:1062,y:665,w:30,h:30,crm:1,host:"Customer",group:2000,groupLabel:"Everyone else"},
+  {co:"Eon",b:2050,displayB:"452",x:256,y:464,w:30,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"EPAM",b:2051,displayB:"262",x:149,y:372,w:30,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Fortinet",b:2052,displayB:"792",x:425,y:83,w:30,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Genpact",b:2053,displayB:"1090",x:558,y:110,w:30,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"GitLab",b:2054,displayB:"274",x:149,y:283,w:30,h:30,rooms:[["A22",-56,639]],group:2000,groupLabel:"Everyone else"},
+  {co:"groundcover",b:2055,displayB:"1852",x:953,y:470,w:30,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"HAProxy Technologies",b:2056,displayB:"492",x:247,y:83,w:30,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Harness",b:2057,displayB:"632",x:363,y:658,w:30,h:30,crm:1,host:"In pipeline",group:2000,groupLabel:"Everyone else"},
+  {co:"Horizon3",b:2058,displayB:"689",x:380,y:155,w:30,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"IBM Cloudability",b:2059,displayB:"A4",x:189,y:854,w:26,h:26,roomOnly:1,crm:1,host:"In pipeline",group:2000,groupLabel:"Everyone else"},
+  {co:"Infosys",b:2060,displayB:"1292",x:664,y:81,w:30,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Kong",b:2061,displayB:"1485",x:805,y:155,w:30,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"NTT DATA",b:2062,displayB:"474",x:256,y:283,w:30,h:30,crm:1,host:"In pipeline",group:2000,groupLabel:"Everyone else"},
+  {co:"Okta",b:2063,displayB:"2052",x:1062,y:470,w:30,h:30,crm:1,host:"In pipeline",group:2000,groupLabel:"Everyone else"},
+  {co:"Port",b:2064,displayB:"2038",x:1062,y:594,w:30,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Postman",b:2065,displayB:"992",x:514,y:83,w:30,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Presidio",b:2066,displayB:"520",x:316,y:736.5,w:30,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Qodo",b:2067,displayB:"1674",x:845,y:290,w:30,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Qualcomm",b:2068,displayB:"1838",x:968.5,y:594,w:30,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Red Hat",b:2069,displayB:"1438",x:783,y:594,w:30,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"ScaleOps",b:2070,displayB:"268",x:149,y:326,w:30,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Tailscale",b:2071,displayB:"1730",x:926,y:665,w:30,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Tata Consultancy Services",b:2072,displayB:"1538",x:829,y:594,w:30,h:30,rooms:[["A23",-56,612.6]],group:2000,groupLabel:"Everyone else"},
+  {co:"Temporal",b:2073,displayB:"738",x:410.5,y:611,w:30,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Upwind",b:2074,displayB:"462",x:256,y:372,w:30,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Wallarm",b:2075,displayB:"345",x:198.7,y:532,w:30,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Wiz",b:2076,displayB:"1385",x:711,y:155,w:30,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"WorkOS",b:2077,displayB:"1490",x:805,y:109,w:30,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"7AI",b:2078,displayB:"",group:2000,groupLabel:"Everyone else"},
+  {co:"Act Security",b:2079,displayB:"1492",x:765,y:81,w:15,h:30,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Adobe",b:2080,displayB:"692",x:343.5,y:83,w:15,h:30,splash:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Amazon Leo",b:2081,displayB:"334",x:190.8,y:581.8,w:15,h:30,crm:1,host:"Customer",group:2000,groupLabel:"Everyone else"},
+  {co:"Arrow Electronics",b:2082,displayB:"486",x:254,y:154.7,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Asana",b:2083,displayB:"987",x:506,y:138,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Atolio",b:2084,displayB:"2070",x:1062,y:328,w:30,h:15,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Booz Allen",b:2085,displayB:"2068",x:1015,y:336,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Braintrust",b:2086,displayB:"639",x:373,y:611,w:15,h:30,crm:1,host:"Customer",group:2000,groupLabel:"Everyone else"},
+  {co:"Bronto",b:2087,displayB:"1191",x:609,y:81,w:15,h:30,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Browserbase",b:2088,displayB:"1862",x:947.5,y:383,w:15,h:30,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Camunda",b:2089,displayB:"485",x:239.5,y:154.7,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Cast AI",b:2090,displayB:"539",x:324,y:595,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Chainguard",b:2091,displayB:"538",x:308,y:595,w:15,h:30,crm:1,host:"Customer",group:2000,groupLabel:"Everyone else"},
+  {co:"CircleCI",b:2092,displayB:"1866",x:908,y:351,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Ciroos",b:2093,displayB:"1882",x:937,y:209,w:15,h:30,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Cisco",b:2094,displayB:"",crm:1,host:"Customer",group:2000,groupLabel:"Everyone else"},
+  {co:"Cohere",b:2095,displayB:"690",x:373,y:98,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Concentric AI",b:2096,displayB:"256",x:149,y:426,w:30,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Cyera",b:2097,displayB:"1632",x:880.7,y:657.5,w:30,h:15,crm:1,host:"In pipeline",group:2000,groupLabel:"Everyone else"},
+  {co:"Digitate",b:2098,displayB:"891",x:462,y:83,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Docker",b:2099,displayB:"2083",x:1034.5,y:209,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Druva",b:2100,displayB:"1680",x:874.5,y:224,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"eero",b:2101,displayB:"335",x:206.4,y:581.8,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Equinix, Inc",b:2102,displayB:"157",x:103,y:418,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Exa",b:2103,displayB:"1188",x:625,y:138,w:15,h:30,crm:1,host:"Customer",group:2000,groupLabel:"Everyone else"},
+  {co:"Factory",b:2104,displayB:"1288",x:672,y:138,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Files.com",b:2105,displayB:"1938",x:1015,y:602,w:30,h:15,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Fireworks",b:2106,displayB:"1391",x:719,y:97,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Gambit Security",b:2107,displayB:"1968",x:1000,y:336,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Glow",b:2108,displayB:"1394",x:750,y:81,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"HCLTech",b:2109,displayB:"892",x:477,y:83,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Honeycomb",b:2110,displayB:"1871",x:908,y:305,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Hud",b:2111,displayB:"1967",x:963,y:336,w:15,h:30,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Island",b:2112,displayB:"1782",x:921,y:209,w:15,h:30,crm:1,host:"In pipeline",group:2000,groupLabel:"Everyone else"},
+  {co:"Kehua Data Co., Ltd",b:2113,displayB:"165",x:103,y:344,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"LangChain",b:2114,displayB:"1740",x:922,y:586,w:30,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Lightedge",b:2115,displayB:"140",x:97.8,y:563,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"LocalStack",b:2116,displayB:"1304",x:731,y:875,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"LogicMonitor",b:2117,displayB:"1957",x:963,y:413.5,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Lucid Software",b:2118,displayB:"1858",x:947.5,y:413.5,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"ManageEngine",b:2119,displayB:"175",x:103,y:283,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Mission Cloud, a CDW Company",b:2120,displayB:"1656",x:845,y:436.5,w:30,h:15,splash:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Modal",b:2121,displayB:"2058",x:1062,y:419,w:30,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Native",b:2122,displayB:"1832",x:971,y:657.5,w:30,h:15,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"NeuBird",b:2123,displayB:"1766",x:892.5,y:351,w:15,h:30,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"NiCE",b:2124,displayB:"1780",x:890,y:225,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Orca Security",b:2125,displayB:"886",x:477,y:155,w:15,h:30,crm:1,host:"Customer",group:2000,groupLabel:"Everyone else"},
+  {co:"Palo Alto Networks",b:2126,displayB:"",group:2000,groupLabel:"Everyone else"},
+  {co:"Parallel Web Systems",b:2127,displayB:"691",x:329,y:83,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"PhoenixAI",b:2128,displayB:"",group:2000,groupLabel:"Everyone else"},
+  {co:"PointFive",b:2129,displayB:"151",x:103,y:464,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Qlik",b:2130,displayB:"591",x:299,y:97.5,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Redgate",b:2131,displayB:"2138",x:1108,y:586,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Ring LLC",b:2132,displayB:"364",x:195,y:344,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"RWX",b:2133,displayB:"2057",x:1015,y:413.5,w:15,h:30,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Semgrep",b:2134,displayB:"638",x:358,y:611,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Sentry",b:2135,displayB:"2130",x:1108,y:650,w:15,h:30,crm:1,host:"Customer",group:2000,groupLabel:"Everyone else"},
+  {co:"Senzing",b:2136,displayB:"2064",x:1062,y:375,w:30,h:15,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Slalom",b:2137,displayB:"2066",x:1062,y:344,w:30,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"SolarWinds",b:2138,displayB:"2062",x:1062,y:390,w:30,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Spacelift",b:2139,displayB:"1390",x:703,y:97,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"StackGen",b:2140,displayB:"1738",x:922,y:602,w:30,h:15,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"SUSE",b:2141,displayB:"1403",x:748,y:875,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Tech Mahindra",b:2142,displayB:"1192",x:625,y:81,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Teleport",b:2143,displayB:"145",x:97.8,y:532,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Thoughtworks",b:2144,displayB:"1940",x:1015,y:586,w:30,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Tiger Data",b:2145,displayB:"365",x:210.6,y:344,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Trellix",b:2146,displayB:"1830",x:971,y:673,w:30,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Vantage",b:2147,displayB:"1640",x:876,y:586,w:30,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Varonis",b:2148,displayB:"2056",x:1062,y:435,w:30,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Vonage, Part of Ericsson",b:2149,displayB:"1187",x:609,y:138,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Wipro",b:2150,displayB:"1958",x:1000,y:413.5,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Workday",b:2151,displayB:"258",x:149,y:411,w:30,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"WSO2, LLC",b:2152,displayB:"988",x:521,y:138,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"YugabyteDB",b:2153,displayB:"885",x:462,y:155,w:15,h:30,group:2000,groupLabel:"Everyone else"},
+  {co:"Zesty",b:2154,displayB:"1658",x:845,y:421,w:30,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"AHEAD",b:2155,displayB:"1867",x:947.5,y:359,w:15,h:15,splash:1,group:2000,groupLabel:"Everyone else"},
+  {co:"AllCloud",b:2156,displayB:"541",x:324,y:571.5,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Anaconda",b:2157,displayB:"1965",x:963,y:359,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Antithesis",b:2158,displayB:"488",x:254,y:131.5,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Apollo GraphQL",b:2159,displayB:"2122",x:1108,y:718,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Apono - Now part of 1Password",b:2160,displayB:"1856",x:945,y:436,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Arpio",b:2161,displayB:"621",x:371,y:744,w:15,h:15,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"AT&T Business",b:2162,displayB:"1494",x:797,y:73.5,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Atlan",b:2163,displayB:"358",x:195,y:419.6,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Bonterra",b:2164,displayB:"487",x:239.5,y:131.5,w:15,h:15,crm:1,host:"In pipeline",group:2000,groupLabel:"Everyone else"},
+  {co:"Box, Inc.",b:2165,displayB:"2168",x:1109,y:344,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"BrowserStack",b:2166,displayB:"2080",x:1019,y:233,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Canva",b:2167,displayB:"896",x:485,y:44,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Caylent",b:2168,displayB:"540",x:308,y:571.5,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Checkmarx",b:2169,displayB:"1092",x:566,y:74,w:15,h:15,crm:1,host:"Customer",group:2000,groupLabel:"Everyone else"},
+  {co:"CitiusTech",b:2170,displayB:"1594",x:813,y:73.5,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Conga",b:2171,displayB:"169",x:103,y:321,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Cutover",b:2172,displayB:"697",x:373,y:44,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"DataDome",b:2173,displayB:"985",x:506,y:161,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Datafy",b:2174,displayB:"1531",x:797,y:657.5,w:15,h:15,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Dataiku",b:2175,displayB:"467",x:248,y:318,w:15,h:15,splash:1,group:2000,groupLabel:"Everyone else"},
+  {co:"DataSunrise AI, Data and Database Security",b:2176,displayB:"1956",x:999.5,y:437,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"DeepL",b:2177,displayB:"171",x:103,y:306,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Descope",b:2178,displayB:"2055",x:1015,y:435,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"DevZero",b:2179,displayB:"586",x:299,y:161,w:15,h:15,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Domino Data Lab",b:2180,displayB:"594",x:284,y:44,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Dragonfly",b:2181,displayB:"2175",x:1109,y:282,w:15,h:15,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Dreeze",b:2182,displayB:"2126",x:1108,y:687.7,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"DualBird",b:2183,displayB:"372",x:195,y:291,w:15,h:15,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Effectual",b:2184,displayB:"626",x:355.3,y:697,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"F5 Inc.",b:2185,displayB:"2170",x:1109,y:328,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Fastly",b:2186,displayB:"887",x:431.5,y:131.5,w:15,h:15,crm:1,host:"In pipeline",group:2000,groupLabel:"Everyone else"},
+  {co:"Finout",b:2187,displayB:"625",x:371,y:713,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Firefly",b:2188,displayB:"1409",x:748,y:829,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"FluidCloud",b:2189,displayB:"797",x:425,y:44,w:15,h:15,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Formal",b:2190,displayB:"1393",x:719,y:73.5,w:15,h:15,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Fujitsu",b:2191,displayB:"1497",x:765,y:42,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"FusionAuth",b:2192,displayB:"1302",x:731,y:900,w:15,h:15,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"GFT Technologies",b:2193,displayB:"1869",x:908,y:328,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"GitProtect.io",b:2194,displayB:"2160",x:1109,y:406,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Grepr.ai",b:2195,displayB:"1737",x:899,y:602,w:15,h:15,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"GrowthBook",b:2196,displayB:"1682",x:874.5,y:201,w:15,h:15,crm:1,host:"In pipeline",small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Hexaware",b:2197,displayB:"359",x:210.6,y:419.6,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"HiddenLayer",b:2198,displayB:"373",x:210.6,y:291,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Impetus Technologies Inc",b:2199,displayB:"1185",x:609,y:162,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Incedo Inc.",b:2200,displayB:"693",x:373,y:74,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Infisical",b:2201,displayB:"466",x:263.5,y:333,w:15,h:15,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"InfrOS",b:2202,displayB:"1387",x:750,y:131,w:15,h:15,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Ingram Micro Inc",b:2203,displayB:"",group:2000,groupLabel:"Everyone else"},
+  {co:"Insight",b:2204,displayB:"370",x:195,y:306,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Jamf",b:2205,displayB:"468",x:263.5,y:318,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Jellyfish",b:2206,displayB:"694",x:328,y:44,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Kion",b:2207,displayB:"622",x:355,y:728.7,w:15,h:15,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Komodor",b:2208,displayB:"1430",x:782.5,y:673,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Kore.ai",b:2209,displayB:"1196",x:617,y:42,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"LTM",b:2210,displayB:"2172",x:1109,y:313,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Maze",b:2211,displayB:"624",x:355,y:713,w:15,h:15,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Megaport",b:2212,displayB:"585",x:284,y:161,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Mezmo",b:2213,displayB:"2065",x:1015,y:359,w:15,h:15,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Mintlify",b:2214,displayB:"592",x:284,y:74,w:15,h:15,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"MontyCloud",b:2215,displayB:"620",x:355,y:744,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Multiverse Computing",b:2216,displayB:"695",x:343,y:44,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Netskope",b:2217,displayB:"1286",x:672,y:162,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"NeuraFlash, Part of Accenture",b:2218,displayB:"1880",x:937,y:233,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"NinjaOne",b:2219,displayB:"",group:2000,groupLabel:"Everyone else"},
+  {co:"North.cloud",b:2220,displayB:"2144",x:1108,y:548,w:15,h:15,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Octopus Deploy",b:2221,displayB:"1186",x:625,y:162,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Onehouse",b:2222,displayB:"1770",x:892.5,y:328,w:15,h:15,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"OpenSearch",b:2223,displayB:"2124",x:1108,y:702.7,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Outsystems",b:2224,displayB:"997",x:543,y:44,w:15,h:15,crm:1,host:"In pipeline",group:2000,groupLabel:"Everyone else"},
+  {co:"Oxylabs",b:2225,displayB:"1966",x:1000,y:359,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Pega",b:2226,displayB:"1392",x:703,y:73.5,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Percona",b:2227,displayB:"1486",x:765,y:131,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Plural",b:2228,displayB:"369",x:210.6,y:321,w:15,h:15,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Pluralsight",b:2229,displayB:"1395",x:734.5,y:42,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Precisely",b:2230,displayB:"1396",x:750,y:42,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"PromptQL",b:2231,displayB:"2081",x:1034.5,y:233,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"ProsperOps",b:2232,displayB:"161",x:103,y:380,w:15,h:15,crm:1,host:"In pipeline",group:2000,groupLabel:"Everyone else"},
+  {co:"Publicis Sapient",b:2233,displayB:"2164",x:1109,y:375,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Pulumi",b:2234,displayB:"1432",x:782.5,y:657.5,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Rackspace Technology",b:2235,displayB:"1285",x:656,y:162,w:15,h:15,rooms:[["A27",-56,334]],group:2000,groupLabel:"Everyone else"},
+  {co:"Retool",b:2236,displayB:"2142",x:1108,y:563,w:15,h:15,splash:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Rootly AI",b:2237,displayB:"1529",x:797,y:673,w:15,h:15,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Row Zero",b:2238,displayB:"986",x:521,y:161,w:15,h:15,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Runway",b:2239,displayB:"496",x:269,y:44,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Sedai",b:2240,displayB:"465",x:248,y:333,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Selector AI",b:2241,displayB:"357",x:210.6,y:435,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Siemens Digital Industries Software",b:2242,displayB:"2134",x:1108,y:623.5,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Skyflow",b:2243,displayB:"1955",x:961,y:435,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"SnapLogic",b:2244,displayB:"1091",x:551,y:74,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Solace",b:2245,displayB:"686",x:343.5,y:161,w:15,h:15,crm:1,host:"Customer",group:2000,groupLabel:"Everyone else"},
+  {co:"Sonrai Security",b:2246,displayB:"1310",x:731,y:829,w:15,h:15,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Sourcegraph",b:2247,displayB:"889",x:477,y:131.5,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Spectro Cloud",b:2248,displayB:"135",x:97.8,y:588,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Sphinx AI",b:2249,displayB:"1296",x:648,y:42,w:15,h:15,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Stacklet",b:2250,displayB:"2150",x:1108,y:500,w:15,h:15,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Storyblok",b:2251,displayB:"2174",x:1109,y:297.6,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Stripe",b:2252,displayB:"1781",x:921,y:233,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Sublime Security",b:2253,displayB:"894",x:455,y:44,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Sumo Logic",b:2254,displayB:"587",x:284,y:146,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Supabase",b:2255,displayB:"",group:2000,groupLabel:"Everyone else"},
+  {co:"Superblocks",b:2256,displayB:"995",x:514,y:44,w:15,h:15,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Sysdig",b:2257,displayB:"2136",x:1108,y:609.5,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Tackle",b:2258,displayB:"2120",x:1108,y:733,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"TDK SensEI",b:2259,displayB:"593",x:299,y:74,w:15,h:15,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"TechX",b:2260,displayB:"",group:2000,groupLabel:"Everyone else"},
+  {co:"TEKsystems Global Services",b:2261,displayB:"2128",x:1108,y:672.8,w:15,h:15,splash:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Terra Security",b:2262,displayB:"888",x:462,y:131.5,w:15,h:15,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"TestMu AI",b:2263,displayB:"996",x:528,y:44,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"TextQL",b:2264,displayB:"588",x:299,y:146,w:15,h:15,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Thales",b:2265,displayB:"696",x:358,y:44,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Thomson Reuters",b:2266,displayB:"371",x:210.6,y:306,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Tines",b:2267,displayB:"",crm:1,host:"In pipeline",group:2000,groupLabel:"Everyone else"},
+  {co:"Toptal",b:2268,displayB:"623",x:371,y:728.7,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"turbopuffer",b:2269,displayB:"1739",x:899,y:586,w:15,h:15,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Turbot",b:2270,displayB:"355",x:210.6,y:450,w:15,h:15,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Veracode",b:2271,displayB:"368",x:195,y:321,w:15,h:15,group:2000,groupLabel:"Everyone else"},
+  {co:"Zapier",b:2272,displayB:"1401",x:748,y:900,w:15,h:15,crm:1,host:"In pipeline",group:2000,groupLabel:"Everyone else"},
+  {co:"AI/R Compass UOL",b:2273,displayB:"1240",x:670.6,y:596,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"Aikido",b:2274,displayB:"1818",x:945,y:765,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"Akuity",b:2275,displayB:"1239",x:654,y:596,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Anchor Browser",b:2276,displayB:"437",x:233,y:583,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Apica",b:2277,displayB:"1981",x:983.6,y:236,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Archera",b:2278,displayB:"1836",x:965,y:630.5,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Ascendra Networks",b:2279,displayB:"1633",x:848,y:630.5,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"Atos",b:2280,displayB:"A16",x:14,y:613,w:26,h:26,roomOnly:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Automation Anywhere",b:2281,displayB:"1735",x:910,y:630.5,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"Avnet",b:2282,displayB:"351",x:214,y:482,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"Baz",b:2283,displayB:"439",x:272.8,y:583,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Belden",b:2284,displayB:"1142",x:638.6,y:539,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"Blast Security",b:2285,displayB:"2034",x:1046,y:630.5,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"BMC Software",b:2286,displayB:"1734",x:902,y:630.5,w:7.5,h:7.5,crm:1,host:"Customer",group:2000,groupLabel:"Everyone else"},
+  {co:"Boston Consulting Group",b:2287,displayB:"",group:2000,groupLabel:"Everyone else"},
+  {co:"Brave",b:2288,displayB:"1337",x:704.6,y:604,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"Bytebase",b:2289,displayB:"1634",x:856,y:630.5,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"C1",b:2290,displayB:"",x:371,y:828,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"Carahsoft",b:2291,displayB:"",x:371,y:808,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"Classmethod, inc.",b:2292,displayB:"1618",x:838,y:765,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"Cloud Storage Security",b:2293,displayB:"1434",x:774,y:630.5,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Cloudelligent",b:2294,displayB:"",x:453.8,y:520,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"ControlMonkey",b:2295,displayB:"1433",x:766,y:630.5,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Credera",b:2296,displayB:"",x:461.7,y:540,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"Cyber Security Cloud",b:2297,displayB:"1335",x:687,y:604,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"DataHub",b:2298,displayB:"641",x:351,y:559,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"DBeaver",b:2299,displayB:"644",x:351,y:518,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"DeepCleer Technology Corporation",b:2300,displayB:"1321",x:727,y:765,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Docebo",b:2301,displayB:"642",x:351,y:550,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"Draftt",b:2302,displayB:"1751",x:911,y:482,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Duckbill",b:2303,displayB:"1141",x:646,y:558,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"DXC Technology",b:2304,displayB:"438",x:253,y:583,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"Echo",b:2305,displayB:"1733",x:883,y:630.5,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Elastio",b:2306,displayB:"1535",x:828,y:630.5,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"env zero",b:2307,displayB:"1237",x:654,y:604,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Etleap",b:2308,displayB:"",x:438,y:863.7,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Fairwinds",b:2309,displayB:"1835",x:957,y:630.5,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Felt",b:2310,displayB:"1881",x:955,y:236,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Fours",b:2311,displayB:"1419",x:770,y:765,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"GenerativeX Inc.",b:2312,displayB:"1418",x:761,y:765,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Geordie",b:2313,displayB:"1935",x:1011.7,y:630.5,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Globant",b:2314,displayB:"353",x:214,y:474,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"Infino AI",b:2315,displayB:"1819",x:953,y:765,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Info Services",b:2316,displayB:"1933",x:984.6,y:630.5,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"Itential",b:2317,displayB:"",x:461.7,y:520,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"J.P. Morgan",b:2318,displayB:"434",x:233,y:591,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"JIG-SAW Inc.",b:2319,displayB:"1982",x:991,y:236,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Keycard",b:2320,displayB:"1986",x:987,y:213,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Loka Inc.",b:2321,displayB:"1140",x:638.6,y:558,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"Lyzr",b:2322,displayB:"134",x:132.7,y:590,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"McKinsey & Company",b:2323,displayB:"",group:2000,groupLabel:"Everyone else"},
+  {co:"Meticulous",b:2324,displayB:"1635",x:875,y:630.5,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Miggo Security",b:2325,displayB:"",x:371,y:778,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Miracle Software Systems, Inc.",b:2326,displayB:"1533",x:802,y:630.5,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"mirrord by MetalBear",b:2327,displayB:"1320",x:701.7,y:765,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Monte Carlo AI",b:2328,displayB:"1145",x:646,y:520,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"N2W",b:2329,displayB:"2035",x:1065.6,y:630.5,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"nOps",b:2330,displayB:"1318",x:668,y:765,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"Oligo Security",b:2331,displayB:"1752",x:888,y:474,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"Openlayer",b:2332,displayB:"2033",x:1038,y:630.5,w:7.5,h:7.5,crm:1,host:"Customer",small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Pearson",b:2333,displayB:"",group:2000,groupLabel:"Everyone else"},
+  {co:"PerfectScale by DoiT",b:2334,displayB:"1980",x:963.5,y:236,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Perficient",b:2335,displayB:"1322",x:735.6,y:765,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"pganalyze",b:2336,displayB:"1750",x:888,y:482,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Plurai",b:2337,displayB:"1519",x:804,y:765,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Procore",b:2338,displayB:"",x:438,y:835,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"Prowler",b:2339,displayB:"1420",x:795.5,y:765,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"PuppyGraph",b:2340,displayB:"1319",x:693,y:765,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"ReadMe",b:2341,displayB:"1534",x:821,y:630.5,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Rhino.ai",b:2342,displayB:"1339",x:722,y:604,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"RisingWave Labs",b:2343,displayB:"",x:371,y:836,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Rocket Software",b:2344,displayB:"237",x:156,y:582.5,w:7.5,h:7.5,crm:1,host:"In pipeline",group:2000,groupLabel:"Everyone else"},
+  {co:"Samsung Semiconductor, Inc.",b:2345,displayB:"",group:2000,groupLabel:"Everyone else"},
+  {co:"Sequoia Combine",b:2346,displayB:"",x:438,y:843,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"SHI International Corp.",b:2347,displayB:"2032",x:1019,y:630.5,w:7.5,h:7.5,rooms:[["A28",-56,306]],group:2000,groupLabel:"Everyone else"},
+  {co:"SlashID",b:2348,displayB:"375",x:206,y:271.6,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Softchoice, a World Wide Technology co",b:2349,displayB:"1775",x:895,y:276.5,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"SoftServe",b:2350,displayB:"1143",x:646,y:539,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"StackRails",b:2351,displayB:"643",x:351,y:526,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"Straive",b:2352,displayB:"1338",x:704.6,y:596,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"StreamNative",b:2353,displayB:"1520",x:829.7,y:765,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Strike48",b:2354,displayB:"1753",x:911,y:474,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"TD Synnex",b:2355,displayB:"1875",x:903.5,y:276.5,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"The Wall Street Journal",b:2356,displayB:"A29",x:-56,y:280,w:26,h:26,roomOnly:1,group:2000,groupLabel:"Everyone else"},
+  {co:"ThreatSTOP",b:2357,displayB:"1833",x:929,y:630.5,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Tracebit",b:2358,displayB:"1336",x:687,y:596,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Tuya",b:2359,displayB:"436",x:273,y:591,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"TwelveLabs",b:2360,displayB:"1317",x:659,y:765,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"Union.ai",b:2361,displayB:"",x:453.8,y:540,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"VeloDB",b:2362,displayB:"",x:453.8,y:559.6,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"Virtusa",b:2363,displayB:"1834",x:937,y:630.5,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"WorkSpan",b:2364,displayB:"1884",x:979,y:213,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"XBOW",b:2365,displayB:"1934",x:992,y:630.5,w:7.5,h:7.5,crm:1,host:"In pipeline",group:2000,groupLabel:"Everyone else"},
+  {co:"Xosphere",b:2366,displayB:"350",x:191,y:482,w:7.5,h:7.5,small:1,group:2000,groupLabel:"Everyone else"},
+  {co:"You.com",b:2367,displayB:"352",x:191,y:474,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"Zafran",b:2368,displayB:"1238",x:670.6,y:604,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"},
+  {co:"ZS",b:2369,displayB:"374",x:198.4,y:271.6,w:7.5,h:7.5,group:2000,groupLabel:"Everyone else"}
+];
+/* custom group key */
+const aisleOf=x=>x.group!==undefined?x.group:Math.floor(x.b/100)*100;
+const aisles=[...new Set(RAW.map(x=>aisleOf(x)))].sort((p,q)=>p-q);
+let STOPS=[];
+aisles.forEach((ai,i)=>RAW.filter(x=>aisleOf(x)===ai).sort((p,q)=>p.b-q.b).forEach(x=>STOPS.push({...x,ai,dir:''})));
+const TOTAL=STOPS.length, ASSETS=STOPS.filter(x=>x.asset).length;
+const HAS_MAP=true;
+const RB=[];
+/* ===== END DATA BLOCK ===== */
+
+let done=new Set(), filter='all', view='list', mapBuilt=false, search='';
+const matches=(s,q)=>s.co.toLowerCase().includes(q)||String(s.b).includes(q);
+const list=document.getElementById('list'), floor=document.getElementById('floor'), toast=document.getElementById('toast');
+
+async function load(){try{let v=null;try{v=localStorage.getItem(KEY);}catch(e){} if(!v&&window.storage){const r=await window.storage.get(KEY);v=r&&r.value;} if(v)done=new Set(JSON.parse(v));}catch(e){}}
+async function save(){const s=JSON.stringify([...done]);try{localStorage.setItem(KEY,s);}catch(e){} try{if(window.storage)await window.storage.set(KEY,s);}catch(e){}}
+function toggle(b){ done.has(b)?done.delete(b):done.add(b); save(); refresh(); }
+function showToast(t){toast.textContent=t;toast.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>toast.classList.remove('show'),1600);}
+
+/* compact progress code: 1 bit per stop, packed to hex (sandbox-independent backup) */
+function encodeState(){let h='';for(let i=0;i<STOPS.length;i+=4){let n=0;for(let j=0;j<4;j++)if(done.has((STOPS[i+j]||{}).b))n|=(1<<j);h+=n.toString(16);}return h;}
+function decodeState(str){const hex=(str||'').trim().toLowerCase().replace(/[^0-9a-f]/g,'');const ns=new Set();for(let i=0;i<hex.length;i++){const n=parseInt(hex[i],16);if(isNaN(n))continue;for(let j=0;j<4;j++){const idx=i*4+j;if(idx<STOPS.length&&(n&(1<<j)))ns.add(STOPS[idx].b);}}return ns;}
+function syncCodeBox(){const co=document.getElementById('codeout');if(co)co.value=encodeState();}
+
+function renderList(){
+  list.innerHTML='';let shown=0,curAi=null;
+  const inc=x=> search ? matches(x,search) : !((filter==='todo'&&done.has(x.b))||(filter==='asset'&&!x.asset));
+  STOPS.forEach(x=>{
+    const isDone=done.has(x.b);
+    if(!inc(x))return;
+    if(x.ai!==curAi){curAi=x.ai;
+      const inA=STOPS.filter(s=>s.ai===x.ai&&inc(s));
+      const dn=inA.filter(s=>done.has(s.b)).length;
+      const g=document.createElement('div');g.className='grp';
+      const aiLabel=x.groupLabel||(x.ai>=9000?'Booth TBD':`Aisle ${x.ai}`);
+      g.innerHTML=`<span class="ai">${aiLabel}</span><span class="ar">${x.dir}</span><span class="rule"></span><span class="gp">${dn}/${inA.length}</span>`;
+      list.appendChild(g);}
+    const dB=x.displayB||x.b;
+    const d=document.createElement('div');d.className='stop'+(x.asset?' asset':'')+(isDone?' done':'');d.dataset.b=x.b;
+    d.innerHTML=`<div class="box">${isDone?'✓':''}</div><span class="bo">${dB}</span><div class="meta"><div class="co">${x.co}${x.small?' <span class="flag">🤷</span>':''}${x.splash?' <span class="flag">🐬</span>':''}${x.crm?' <span class="flag">🚩</span>':''}</div>${x.host?`<div class="hh">${x.host}</div>`:''}</div>${x.asset?'<span class="astar">[★] CARD</span>':''}${x.x!=null?'<span class="loc" title="Show on map">📍</span>':''}`;
+    d.addEventListener('click',()=>toggle(x.b));
+    const lc=d.querySelector('.loc'); if(lc)lc.addEventListener('click',ev=>{ev.stopPropagation();locate(x.b);});list.appendChild(d);shown++;
+  });
+  if(!shown&&!search){const m=document.createElement('div');m.className='empty-msg';m.textContent=filter==='todo'?'All stops cleared. Nice work.':'Nothing here.';list.appendChild(m);}
+  updateResult();
+}
+
+function updateResult(){
+  const r=document.getElementById('result'), q=search;
+  document.getElementById('clearx').classList.toggle('show',!!q);
+  if(!q){r.className='result';r.innerHTML='';return;}
+  const aM=STOPS.filter(s=>matches(s,q));
+  if(aM.length){
+    const dn=aM.filter(s=>done.has(s.b)).length;
+    const tail=aM.length<=4?': '+aM.map(s=>`${s.co} <b>${s.displayB||s.b}</b>`).join(', '):'';
+    r.className='result show yes';
+    r.innerHTML=`✓ <b>Found</b> — ${aM.length} match${aM.length>1?'es':''}${tail}${dn?` · ${dn} already checked off`:''}`;
+  }else{
+    r.className='result show no';
+    r.innerHTML=`No match for "<b>${q.replace(/</g,'')}</b>" in this floor plan.`;
+  }
+}
+
+const NS='http://www.w3.org/2000/svg';
+function el(n,a){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e;}
+const LANDMARKS=[
+  {x:92,y:8,w:108,h:178,l:"Global\nImpact\nZone",fs:13},
+  {x:845,y:46,w:233,h:124,l:"Partner Advantage Zone",fs:14},
+  {x:845,y:0,w:255,h:24,l:"Exhibitor Services Desk",fs:9},
+  {x:403,y:270,w:167,h:215,l:"AWS Village",fs:18},
+  {x:92,y:610,w:188,h:230,l:"Industry Zone",fs:16},
+  {x:768,y:782,w:236,h:124,l:"Builder Zone",fs:18},
+  {x:303,y:288,w:82,h:190,l:"stairs / restrooms",fs:7,d:1},
+  {x:723,y:288,w:82,h:190,l:"stairs / restrooms",fs:7,d:1},
+  {x:0,y:874,w:330,h:56,l:"Walkway to Caesars Forum",fs:10},
+  {x:1000,y:772,w:100,h:112,l:"Geekwire",fs:9},
+  {x:440,y:914,w:230,h:24,l:"EXPO ENTRANCE / EXIT",fs:10,d:1}
+];
+const MAPX0=-90, MAPW=1300;
+let Z=3, selB=null;
+const mapscroll=document.getElementById('mapscroll');
+function wrapLabel(name,w,h){
+  const words=name.replace(/™/g,'').split(/\s+/);
+  for(const fs of [11,9,7.5,6.2,5.2,4.4,3.7,3.1,2.6]){
+    const maxc=Math.floor((w-2)/(fs*0.56)); if(maxc<3)continue;
+    let lines=[],cur='',ok=true;
+    for(const wd of words){ if(wd.length>maxc){ok=false;break;} const t=(cur+' '+wd).trim(); if(t.length<=maxc)cur=t; else {lines.push(cur);cur=wd;} }
+    if(!ok)continue; if(cur)lines.push(cur);
+    if(lines.length*fs*1.12<=h-1.5) return {fs,lines};
+  }
+  const fs=2.6,mc=Math.max(3,Math.floor((w-1)/(fs*0.56)));
+  return {fs,lines:[name.length>mc?name.slice(0,mc-1)+'…':name]};
+}
+function setZoom(z,init){
+  const pw=floor.getBoundingClientRect().width||1, ph=pw*942/MAPW;
+  const cx=(mapscroll.scrollLeft+mapscroll.clientWidth/2)/pw, cy=(mapscroll.scrollTop+mapscroll.clientHeight/2)/ph;
+  Z=Math.max(1,Math.min(9,z)); floor.style.width=(Z*100)+'%';
+  document.getElementById('zl').textContent=(Math.round(Z*10)/10)+'×';
+  if(!init){const nw=floor.getBoundingClientRect().width; mapscroll.scrollLeft=cx*nw-mapscroll.clientWidth/2; mapscroll.scrollTop=cy*nw*942/MAPW-mapscroll.clientHeight/2;}
+}
+function centerOn(b){
+  const s=STOPS.find(x=>x.b===b); if(!s||s.x==null)return;
+  const k=floor.getBoundingClientRect().width/MAPW;
+  mapscroll.scrollLeft=(s.x-MAPX0)*k-mapscroll.clientWidth/2; mapscroll.scrollTop=s.y*k-mapscroll.clientHeight/2;
+}
+function updateInfo(){
+  const bar=document.getElementById('mapinfo'), s=STOPS.find(x=>x.b===selB);
+  if(!s){bar.innerHTML='<span class="mi-hint">Tap a booth to select it.</span>';return;}
+  const tags=(s.asset?' ★':'')+(s.small?' 🤷':'')+(s.splash?' 🐬':'')+(s.crm?' 🚩':'');
+  const rm=s.rooms&&s.rooms.length?` <small>· room ${s.rooms.map(r=>r[0]).join(' / ')}</small>`:(s.roomOnly?' <small>· premium room</small>':'');
+  bar.innerHTML=`<span class="bo">${s.displayB||'—'}</span><span class="mi-co">${s.co}${tags}${rm}</span><button class="midone" id="midone">${done.has(s.b)?'Undo':'✓ Done'}</button>`;
+  document.getElementById('midone').onclick=()=>toggle(s.b);
+}
+function selectBooth(b,center){selB=b;paintMap();if(center)centerOn(b);}
+function locate(b){
+  const s=STOPS.find(x=>x.b===b); if(!s)return;
+  if(s.x==null){showToast(s.co+' isn\u2019t on the floor plan I read');return;}
+  document.querySelector('.vswitch button[data-view="map"]').click();
+  if(Z<4)setZoom(4);
+  selectBooth(b,false); requestAnimationFrame(()=>centerOn(b));
+}
+function buildMap(){
+  if(mapBuilt)return;
+  LANDMARKS.forEach(m=>{
+    const g=el('g',{class:'zone'+(m.d?' dark':'')});
+    g.appendChild(el('rect',{x:m.x,y:m.y,width:m.w,height:m.h,rx:3}));
+    if(m.l){const ls=m.l.split('\n'),t=el('text',{'font-size':m.fs||10});
+      ls.forEach((ln,i)=>{const ts=el('tspan',{x:m.x+m.w/2,y:m.y+m.h/2+(i-(ls.length-1)/2)*(m.fs||10)*1.15+(m.fs||10)*0.35});ts.textContent=ln;t.appendChild(ts);});
+      g.appendChild(t);}
+    floor.appendChild(g);
+  });
+  const addBox=(s,x,y,w,hh,tag,stat)=>{
+    const g=el('g',{class:'bz'+(tag?' room':'')}); if(!stat)g.dataset.b=s.b;
+    g.appendChild(el('rect',{x:x-w/2,y:y-hh/2,width:w,height:hh,rx:1.2}));
+    const L=wrapLabel(s.co,w,hh-(tag?7:0)), t=el('text',{'font-size':L.fs});
+    const y0=y-(L.lines.length*L.fs*1.12)/2+L.fs*0.88+(tag?3.2:0);
+    L.lines.forEach((ln,i)=>{const ts=el('tspan',{x:x,y:y0+i*L.fs*1.12});ts.textContent=ln;t.appendChild(ts);});
+    g.appendChild(t);
+    if(tag){const tg=el('text',{class:'rt',x:x-w/2+1.5,y:y-hh/2+5.6,'font-size':5.4});tg.textContent=tag;g.appendChild(tg);}
+    else{
+      const r=Math.max(2.2,Math.min(4,w*0.2));
+      if(s.crm)g.appendChild(el('circle',{class:'mk crm',cx:x+w/2-r*0.3,cy:y-hh/2+r*0.3,r}));
+      if(s.splash)g.appendChild(el('circle',{class:'mk spl',cx:x-w/2+r*0.3,cy:y-hh/2+r*0.3,r}));
+    }
+    if(!stat)g.addEventListener('click',()=>selectBooth(s.b,false));
+    floor.appendChild(g);
+  };
+  STOPS.filter(s=>s.x!=null).forEach(s=>addBox(s,s.x,s.y,s.w,s.h,s.roomOnly?s.displayB:null));
+  STOPS.forEach(s=>(s.rooms||[]).forEach(([r,x,y])=>addBox(s,x,y,26,26,r)));
+  addBox({co:'HUMAIN'},-56,388,26,26,'A25',true);
+  addBox({co:'AWS'},-56,202,26,26,'A32',true);
+  addBox({co:'AWS'},-56,176,26,26,'A33',true);
+  mapBuilt=true; setZoom(Z,true);
+  document.getElementById('zm').onclick=()=>setZoom(Z/1.5);
+  document.getElementById('zp').onclick=()=>setZoom(Z*1.5);
+  document.getElementById('zf').onclick=()=>{setZoom(1,true);mapscroll.scrollLeft=0;mapscroll.scrollTop=0;};
+}
+function paintMap(){
+  if(!mapBuilt)return;
+  floor.querySelectorAll('.bz').forEach(g=>{
+    const b=+g.dataset.b, s=STOPS.find(x=>x.b===b);
+    g.classList.toggle('done',done.has(b)); g.classList.toggle('card',!!s.asset); g.classList.toggle('sel',b===selB);
+  });
+  updateInfo();
+}
+
+function updateStats(){
+  const v=done.size, a=STOPS.filter(x=>x.asset&&done.has(x.b)).length;
+  document.getElementById('vcount').textContent=`${v} / ${TOTAL}`;
+  document.getElementById('acount').textContent=`${a} / ${ASSETS}`;
+  document.getElementById('ringfill').setAttribute('stroke-dashoffset',(2*Math.PI*22)*(1-v/TOTAL));
+  document.getElementById('ringpct').textContent=Math.round(v/TOTAL*100)+'%';
+  const nx=STOPS.find(x=>!done.has(x.b)),ne=document.getElementById('next'),dn=document.getElementById('ndone');
+  if(nx){
+    document.getElementById('nbo').textContent=nx.displayB||nx.b;
+    document.getElementById('nco').textContent=nx.co+(nx.small?' 🤷':'')+(nx.splash?' 🐬':'')+(nx.crm?' 🚩':'');
+    const nxLabel=nx.groupLabel||(nx.ai>=9000?'Booth TBD':`Aisle ${nx.ai}`);
+    document.getElementById('nsub').textContent=`${nxLabel} · ${nx.dir}`+(nx.asset?'  ·  ★ hand cards':'')+(nx.host?`  ·  ${nx.host}`:'');
+    ne.dataset.b=nx.b; dn.style.display='';
+  }else{
+    document.getElementById('nbo').textContent='';
+    document.getElementById('nco').textContent=`All done — ${TOTAL}/${TOTAL} 🎉`;
+    document.getElementById('nsub').textContent='';
+    ne.dataset.b=''; dn.style.display='none';
+  }
+}
+function refresh(){ renderList(); paintMap(); updateStats(); syncCodeBox(); }
+
+document.getElementById('ninfo').addEventListener('click',function(){
+  const b=document.getElementById('next').dataset.b;if(!b)return;
+  if(view==='map'){selectBooth(+b,true);return;}
+  if(filter!=='all'||search){filter='all';search='';document.getElementById('search').value='';document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.f==='all'));renderList();}
+  const e=list.querySelector(`.stop[data-b="${b}"]`);if(e){e.scrollIntoView({behavior:'smooth',block:'center'});e.classList.add('flash');setTimeout(()=>e.classList.remove('flash'),1100);}
+});
+document.getElementById('ndone').addEventListener('click',function(ev){
+  ev.stopPropagation();
+  const b=+document.getElementById('next').dataset.b;if(!b)return;
+  const justDone=STOPS.find(s=>s.b===b);
+  done.add(b);save();refresh();
+  const nx=STOPS.find(x=>!done.has(x.b));
+  showToast(`✓ ${justDone.displayB||justDone.b} ${justDone.co} done`+(nx?`  →  next: ${nx.displayB||nx.b} ${nx.co}`:'  ·  route complete!'));
+});
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{filter=c.dataset.f;if(search){search='';document.getElementById('search').value='';}document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));renderList();}));
+document.querySelectorAll('.vswitch button').forEach(b=>b.addEventListener('click',()=>{
+  view=b.dataset.view;document.querySelectorAll('.vswitch button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelector('.list-view').classList.toggle('on',view==='list');
+  document.querySelector('.map-view').classList.toggle('on',view==='map');
+  if(view==='map'){buildMap();paintMap();}
+}));
+document.getElementById('reset').addEventListener('click',()=>{if(done.size===0||confirm('Clear all checked stops?')){done.clear();save();refresh();}});
+
+(async()=>{await load();
+  if(!HAS_MAP){
+    const sw=document.querySelector('.vswitch'); if(sw) sw.style.display='none';
+    const mv=document.querySelector('.map-view'); if(mv) mv.remove();
+    view='list'; document.querySelector('.list-view').classList.add('on');
+  }
+  renderList();updateStats();
+})();
+
+/* search */
+const searchEl=document.getElementById('search');
+searchEl.addEventListener('input',()=>{search=searchEl.value.trim().toLowerCase();renderList();});
+
+/* save / restore progress code */
+const codeOut=document.getElementById('codeout'), codeIn=document.getElementById('codein');
+syncCodeBox();
+document.getElementById('copycode').addEventListener('click',()=>{
+  const c=encodeState();codeOut.value=c;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(c).then(()=>showToast('Code copied — paste it into Notes to save'),()=>{codeOut.select();showToast('Tap & hold the code to copy');});
+  } else { codeOut.select();showToast('Tap & hold the code to copy'); }
+});
+document.getElementById('restorecode').addEventListener('click',()=>{
+  if(!codeIn.value.trim()){showToast('Paste a saved code first');return;}
+  done=decodeState(codeIn.value);save();refresh();codeIn.value='';
+  showToast('Restored — '+done.size+' stops checked off');
+});
+document.getElementById('clearx').addEventListener('click',()=>{searchEl.value='';search='';searchEl.focus();renderList();});
+</script>
+</body>
+</html>
